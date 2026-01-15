@@ -1,15 +1,21 @@
-import idomok.FaIdom;
-import idomok.Gomb;
-import idomok.Hasab;
+package hu.szamalk;
+
+import hu.szamalk.idomok.FaIdom;
+import hu.szamalk.idomok.Gomb;
+import hu.szamalk.idomok.Hasab;
+
 import java.util.ArrayList;
-import java.util.List;
 
 
-public class FaIdomok {
-    private List<FaIdom> idomok;
+public class FaIdomokProgram {
+    private ArrayList<FaIdom> idomok;
 
-    public FaIdomok() {
+    public FaIdomokProgram() {
         this.idomok = new ArrayList<>();
+    }
+
+    public ArrayList<FaIdom> getLista() {
+        return idomok;
     }
 
     public void ujIdom(FaIdom idom) {
@@ -24,7 +30,7 @@ public class FaIdomok {
         return osszesen;
     }
 
-    public double osszGombSuly() {
+    public double gombokOsszSuly() {
         double osszesen = 0;
         for (FaIdom idom : idomok) {
             // Megnézzük, hogy az adott idom Gömbe-e
@@ -60,8 +66,29 @@ public class FaIdomok {
     public void run() {
         // Ide jöhet a tesztelés: példányosítás, kiíratás
         System.out.println("Össz súly: " + osszSuly());
-        System.out.println("Gömbök súlya: " + osszGombSuly());
+        System.out.println("Gömbök súlya: " + gombokOsszSuly());
         System.out.println("Legkisebb térfogatú idom: " + minV());
         System.out.println("Legnagyobb térfogatú idom: " + maxV());
+    }
+
+    public static void main(String[] args) {
+
+        FaIdomokProgram programLogika = new FaIdomokProgram();
+
+
+        Gomb g1 = new Gomb(2.5);
+        Gomb g2 = new Gomb(5.0);
+        Gomb g3 = new Gomb(3.0);
+
+        Hasab h1 = new Hasab(2.0,3.1, 5.5);
+
+
+        programLogika.ujIdom(g1);
+        programLogika.ujIdom(g2);
+        programLogika.ujIdom(g3);
+        programLogika.ujIdom(h1);
+
+
+        programLogika.run();
     }
 }

@@ -1,4 +1,4 @@
-package idomok;
+package hu.szamalk.idomok;
 
 public class Hasab extends FaIdom{
     private double a, b, magassag;
@@ -7,6 +7,18 @@ public class Hasab extends FaIdom{
         this.a = a;
         this.b = b;
         this.magassag = magassag;
+    }
+
+    public double getA() {
+        return a;
+    }
+
+    public double getB() {
+        return b;
+    }
+
+    public double getM() {
+        return magassag;
     }
 
     @Override

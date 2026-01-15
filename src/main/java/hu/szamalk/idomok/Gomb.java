@@ -1,10 +1,14 @@
-package idomok;
+package hu.szamalk.idomok;
 
 public class Gomb extends FaIdom{
     private double sugar;
 
     public Gomb(double sugar) {
         this.sugar = sugar;
+    }
+
+    public double getSugar() {
+        return sugar;
     }
 
     @Override
